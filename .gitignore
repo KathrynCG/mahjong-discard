@@ -1,0 +1,19 @@
+# 原始牌谱与中间数据（体积大，不入库）
+mjlog_pf4-20_n24/
+mjai/
+xml/
+samples.jsonl.gz
+features.npz
+features_meta.json
+t1.json
+failed.txt
+
+# 环境与缓存
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 模型权重与推理运行时
+*.pth
+*.so
