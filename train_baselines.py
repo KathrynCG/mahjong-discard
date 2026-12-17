@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--models", default="majority,logreg")
     ap.add_argument("--feature-groups", default="", help="逗号分隔的特征组，默认全部")
     ap.add_argument("--train-limit", type=int, default=0)
+    ap.add_argument("--max-train-games", type=int, default=0, help="只使用前 N 局训练，0=全部")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
 
@@ -47,6 +48,8 @@ def main():
     split_game = meta["split_game_idx"]
     train_mask = game_idx < split_game
     test_mask = ~train_mask
+    if args.max_train_games > 0:
+        train_mask &= game_idx < args.max_train_games
     if args.train_limit:
         idx = np.where(train_mask)[0][: args.train_limit]
     else:
