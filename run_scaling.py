@@ -14,21 +14,26 @@ def main():
     ap.add_argument("--data-dir", default=os.path.join(HERE, "..", "data"))
     ap.add_argument("--out-dir", default=os.path.join(HERE, "..", "results", "scaling"))
     ap.add_argument("--game-counts", default="100,200,400,800,1356")
+    ap.add_argument("--force", action="store_true", help="重跑已有结果")
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
     counts = [int(x) for x in args.game_counts.split(",") if x.strip()]
     summaries = []
     for n in counts:
         tag = f"scaling_{n}g"
+        res_path = os.path.join(args.out_dir, f"baseline_results_{tag}.json")
         cmd = [
             sys.executable, os.path.join(HERE, "train_baselines.py"),
             "--data-dir", args.data_dir, "--out-dir", args.out_dir,
             "--models", "lightgbm", "--max-train-games", str(n),
             "--tag", tag,
         ]
-        print("RUN", " ".join(cmd), flush=True)
-        subprocess.run(cmd, check=True)
-        with open(os.path.join(args.out_dir, f"{tag}.json"), encoding="utf-8") as f:
+        if args.force or not os.path.exists(res_path):
+            print("RUN", " ".join(cmd), flush=True)
+            subprocess.run(cmd, check=True)
+        else:
+            print("SKIP existing", res_path, flush=True)
+        with open(res_path, encoding="utf-8") as f:
             r = json.load(f)
         res = r["models"]["lightgbm"]
         summaries.append({
