@@ -1,0 +1,60 @@
+[
+  {
+    "name": "full",
+    "dropped": [],
+    "n_features": 188,
+    "top1": 0.6299983249180406,
+    "top3": 0.9025102299648233,
+    "seconds": 139.3
+  },
+  {
+    "name": "no_river",
+    "dropped": [
+      "river"
+    ],
+    "n_features": 120,
+    "top1": 0.591973964440403,
+    "top3": 0.8798248342865347,
+    "seconds": 115.84
+  },
+  {
+    "name": "no_points",
+    "dropped": [
+      "points"
+    ],
+    "n_features": 181,
+    "top1": 0.6338031539400321,
+    "top3": 0.9046399770274474,
+    "seconds": 113.12
+  },
+  {
+    "name": "no_meld",
+    "dropped": [
+      "meld"
+    ],
+    "n_features": 152,
+    "top1": 0.6300701141448707,
+    "top3": 0.9034434899136137,
+    "seconds": 124.06
+  },
+  {
+    "name": "no_state",
+    "dropped": [
+      "state"
+    ],
+    "n_features": 180,
+    "top1": 0.6045131493933811,
+    "top3": 0.8876737897532844,
+    "seconds": 152.33
+  },
+  {
+    "name": "no_dora",
+    "dropped": [
+      "dora"
+    ],
+    "n_features": 153,
+    "top1": 0.6149704467682883,
+    "top3": 0.8998300988298356,
+    "seconds": 122.41
+  }
+]
