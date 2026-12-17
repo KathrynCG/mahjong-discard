@@ -16,6 +16,7 @@ def main():
     ap.add_argument("--out-dir", default=os.path.join(HERE, "..", "results", "ablation"))
     ap.add_argument("--drop-groups", default="river,points,meld,state,dora")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--force", action="store_true", help="重跑已有结果")
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
 
@@ -26,15 +27,19 @@ def main():
     summaries = []
     for name, groups in variants:
         tag = f"ablation_{name}"
+        res_path = os.path.join(args.out_dir, f"baseline_results_{tag}.json")
         cmd = [
             sys.executable, os.path.join(HERE, "train_baselines.py"),
             "--data-dir", args.data_dir, "--out-dir", args.out_dir,
             "--models", "lightgbm", "--feature-groups", ",".join(groups),
             "--tag", tag,
         ]
-        print("RUN", " ".join(cmd), flush=True)
-        subprocess.run(cmd, check=True)
-        with open(os.path.join(args.out_dir, f"{tag}.json"), encoding="utf-8") as f:
+        if args.force or not os.path.exists(res_path):
+            print("RUN", " ".join(cmd), flush=True)
+            subprocess.run(cmd, check=True)
+        else:
+            print("SKIP existing", res_path, flush=True)
+        with open(res_path, encoding="utf-8") as f:
             r = json.load(f)
         res = r["models"]["lightgbm"]
         summaries.append({
