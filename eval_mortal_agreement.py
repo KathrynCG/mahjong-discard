@@ -5,6 +5,7 @@ Run inside a Python environment with torch + toml, and after building libriichi.
 Use --device cuda on the desktop GPU, or --device cpu on the laptop.
 """
 import argparse
+import gzip
 import json
 import os
 import sys
@@ -125,7 +126,7 @@ def main():
     valid_records = [r for r in all_records if r["mortal"] is not None]
     total = len(valid_records)
     agree = sum(r["actual"] == r["mortal"] for r in valid_records) / total if total else 0
-    out = {
+    summary = {
         "model": "Mortal v4 (Yuchen1457/mortal-582500)",
         "device": str(device),
         "n_games": len(game_stats),
@@ -134,12 +135,15 @@ def main():
         "n_missing": len(all_records) - total,
         "top1_agreement": agree,
         "game_stats": game_stats,
-        "records": all_records,
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False)
-    print(f"saved {args.out}: {total} decisions, agreement={agree:.4f}", flush=True)
+        json.dump(summary, f, ensure_ascii=False, indent=2)
+    records_path = args.out + ".records.jsonl.gz"
+    with gzip.open(records_path, "wt", encoding="utf-8") as f:
+        for r in all_records:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"saved {args.out} + {records_path}: {total} decisions, agreement={agree:.4f}", flush=True)
 
 
 if __name__ == "__main__":
