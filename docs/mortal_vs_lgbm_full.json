@@ -1,0 +1,9 @@
+{
+  "n_games": 340,
+  "n_valid_decisions": 41675,
+  "mortal_top1": 0.8059508098380324,
+  "lightgbm_top1": 0.6304739052189562,
+  "both_correct": 0.5758368326334733,
+  "mortal_correct_on_lgbm_errors": 0.6227272727272727,
+  "lgbm_correct_on_mortal_errors": 0.28156300234944975
+}
